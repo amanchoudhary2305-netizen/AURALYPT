@@ -153,14 +153,19 @@
     if (!container) return;
     $('#userPlaylistCount').textContent = `${state.playlists.length} PLAYLIST${state.playlists.length === 1 ? '' : 'S'}`;
     if (!state.user) {
-      container.innerHTML = '<div class="my-playlists-empty">Log in to import playlists and keep your own collections private.</div>';
+      container.innerHTML = '<div class="my-playlists-empty">Log in to save your playlists privately to your AURALYPT account.</div>';
       return;
     }
     if (!state.playlists.length) {
-      container.innerHTML = '<div class="my-playlists-empty">No playlists imported yet. Paste your own YouTube playlist link above to get started.</div>';
+      container.innerHTML = '<div class="my-playlists-empty">No playlists saved yet. Import a YouTube playlist or save a Spotify playlist link above.</div>';
       return;
     }
     container.innerHTML = state.playlists.map(playlist => {
+      if (playlist.source === 'spotify' || playlist.spotifyPlaylistId) {
+        const spotifyId = /^[A-Za-z0-9]{22}$/.test(String(playlist.spotifyPlaylistId || '')) ? String(playlist.spotifyPlaylistId) : '';
+        const spotifyUrl = spotifyId ? `https://open.spotify.com/playlist/${spotifyId}` : '';
+        return `<article class="imported-playlist-card"><div class="imported-playlist-art spotify-playlist-art">S</div><div class="imported-playlist-copy"><strong>${escapeHtml(playlist.title || 'Spotify playlist')}</strong><small>Spotify · Opens in Spotify</small></div>${spotifyUrl ? `<a class="btn btn-outline btn-small" href="${spotifyUrl}" target="_blank" rel="noopener noreferrer">Open Spotify ↗</a>` : ''}<button class="playlist-remove-button" type="button" data-action="remove-spotify-playlist" data-id="${escapeHtml(playlist.id)}" aria-label="Remove Spotify playlist shortcut">×</button></article>`;
+      }
       const count = Array.isArray(playlist.trackIds) ? playlist.trackIds.length : 0;
       const subtitle = `${count} track${count === 1 ? '' : 's'} · YouTube`;
       return `<article class="imported-playlist-card"><div class="imported-playlist-art">♫</div><div class="imported-playlist-copy"><strong>${escapeHtml(playlist.title || 'YouTube playlist')}</strong><small>${escapeHtml(subtitle)}</small></div><button class="btn btn-outline btn-small" data-action="view-playlist" data-id="${escapeHtml(playlist.id)}">View tracks</button></article>`;
@@ -282,7 +287,7 @@
 
   document.addEventListener('click',event=>{
     const action=event.target.closest('[data-action]');
-    if(action){const id=action.dataset.id; if(action.dataset.action==='play') playTrack(id,true); if(action.dataset.action==='favorite') toggleFavorite(id); if(action.dataset.action==='remove') removeTrack(id); if(action.dataset.action==='remove-from-queue') removeFromQueue(id); if(action.dataset.action==='add') openAddModal(); if(action.dataset.action==='view-playlist'){state.activePlaylistId=id;state.currentFilter='All';setView('library');}}
+    if(action){const id=action.dataset.id; if(action.dataset.action==='play') playTrack(id,true); if(action.dataset.action==='favorite') toggleFavorite(id); if(action.dataset.action==='remove') removeTrack(id); if(action.dataset.action==='remove-from-queue') removeFromQueue(id); if(action.dataset.action==='add') openAddModal(); if(action.dataset.action==='view-playlist'){state.activePlaylistId=id;state.currentFilter='All';setView('library');} if(action.dataset.action==='remove-spotify-playlist'){state.playlists=state.playlists.filter(item=>item.id!==id || item.source!=='spotify');save();renderImportedPlaylists();showToast('Spotify playlist shortcut removed.');}}
     const view=event.target.closest('[data-go]');
     if(view){const target=view.dataset.go;if(target)setView(target);}
   });
@@ -532,6 +537,62 @@
     renderAccount();
   }
 
+  // Spotify support is a private playlist shortcut. Playback always opens on Spotify itself.
+  $('#spotifySaveForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const url = $('#spotifyPlaylistUrl').value.trim();
+    const label = $('#spotifyPlaylistName').value.trim();
+    const errorEl = $('#spotifySaveError');
+    const progressEl = $('#spotifySaveProgress');
+    errorEl.textContent = '';
+    progressEl.textContent = '';
+
+    if (!state.user) {
+      errorEl.textContent = 'Please log in with Google first. Spotify playlist shortcuts are saved privately to your AURALYPT account.';
+      openAccountFor('signin');
+      return;
+    }
+    if (!state.supabase) {
+      errorEl.textContent = 'AURALYPT cloud is not connected. Refresh the page and sign in again.';
+      return;
+    }
+
+    let spotifyPlaylistId = '';
+    try {
+      const parsed = new URL(url);
+      if (!['http:', 'https:'].includes(parsed.protocol) || !['open.spotify.com', 'www.open.spotify.com'].includes(parsed.hostname.toLowerCase())) {
+        throw new Error('Paste a Spotify playlist link copied from Spotify → Share → Copy link.');
+      }
+      const segments = parsed.pathname.split('/').filter(Boolean);
+      if (segments[0] && /^intl-[a-z]{2}(?:-[a-z]{2})?$/i.test(segments[0])) segments.shift();
+      spotifyPlaylistId = segments[0] === 'playlist' ? (segments[1] || '') : '';
+      if (!/^[A-Za-z0-9]{22}$/.test(spotifyPlaylistId)) {
+        throw new Error('This link does not look like a Spotify playlist. Copy the playlist link using Share → Copy link.');
+      }
+    } catch (error) {
+      errorEl.textContent = error.message || 'Enter a valid Spotify playlist link.';
+      return;
+    }
+
+    const playlistRecord = {
+      id: `spotify_${spotifyPlaylistId}`,
+      source: 'spotify',
+      spotifyPlaylistId,
+      title: label || 'Spotify playlist',
+      sourceUrl: `https://open.spotify.com/playlist/${spotifyPlaylistId}`,
+      importedAt: new Date().toISOString()
+    };
+    const existingIndex = state.playlists.findIndex(item => item.source === 'spotify' && item.spotifyPlaylistId === spotifyPlaylistId);
+    if (existingIndex >= 0) state.playlists[existingIndex] = playlistRecord;
+    else state.playlists.unshift(playlistRecord);
+
+    save();
+    renderImportedPlaylists();
+    $('#spotifySaveForm').reset();
+    progressEl.textContent = 'Saved to your private AURALYPT account. Use Open Spotify to listen on Spotify.';
+    showToast('Spotify playlist shortcut saved to your account.');
+  });
+
   // Playlist imports use a server-side Edge Function. Users never enter or see the shared API key.
   $('#playlistImportForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -661,7 +722,7 @@
   $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
   ['accountModal','contactModal'].forEach(id=>$('#'+id).addEventListener('click',event=>{if(event.target.id===id)closeModal(id);}));
   // PWA updater: once hosted on HTTPS, users receive future deployments without ZIP downloads.
-  const APP_VERSION = '0.2.9';
+  const APP_VERSION = '0.3.0';
   const checkUpdatesButton = $('#checkUpdates');
   function compareVersionStrings(a, b) {
     const left=String(a||'0').split('.').map(Number), right=String(b||'0').split('.').map(Number);
