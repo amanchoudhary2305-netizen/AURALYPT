@@ -166,3 +166,19 @@ body.launch-locked{overflow:hidden}
 .progress-track:focus-visible{outline:1px solid rgba(19,231,108,.42);outline-offset:3px}
 @media(max-width:720px){.launch-logo-button{width:min(68vw,290px,38vh);border-radius:23px}.launch-logo-button img{border-radius:22px}.launch-kicker{font-size:9px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.launch-logo-button,.launch-prompt i{animation:none!important}}
+
+
+/* v0.3.0 — private Spotify playlist shortcuts (external playback only). */
+.spotify-shortcut-page{max-width:760px;margin-top:18px;border:1px solid rgba(19,231,108,.16);border-radius:15px;background:linear-gradient(145deg,rgba(13,21,16,.96),rgba(7,12,9,.96));padding:26px;box-shadow:0 14px 42px rgba(0,0,0,.16)}
+.spotify-shortcut-mark{width:48px;height:48px;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:rgba(19,231,108,.12);border:1px solid rgba(19,231,108,.3);color:var(--green);font:700 22px Arial,sans-serif}
+.spotify-shortcut-page .playlist-import-heading{margin-bottom:18px}
+.spotify-shortcut-page .field-label{display:block;margin:13px 0 7px}
+.spotify-shortcut-page .field-label small{font-size:9px;color:#74847a;font-weight:400}
+.spotify-shortcut-page .form-input{width:100%}
+.spotify-shortcut-page .import-submit{width:100%}
+.spotify-shortcut-note{margin-top:17px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;line-height:1.65;color:#829188}
+.spotify-playlist-art{font:700 19px Arial,sans-serif!important;color:var(--green)!important}
+.playlist-remove-button{width:27px;height:27px;flex:0 0 auto;border:1px solid rgba(255,255,255,.1);border-radius:7px;background:rgba(255,255,255,.025);color:#91a096;cursor:pointer;font-size:17px}
+.playlist-remove-button:hover{border-color:rgba(255,100,100,.35);color:#ff9999;background:rgba(255,70,70,.07)}
+.imported-playlist-card a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:720px){.spotify-shortcut-page{padding:20px 16px}.imported-playlist-card{flex-wrap:wrap}.imported-playlist-copy{min-width:calc(100% - 65px)}.imported-playlist-card a.btn{margin-left:53px}}
