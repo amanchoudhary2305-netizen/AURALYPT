@@ -1,0 +1,21 @@
+# Changelog
+
+## v0.2.9 — 31 December 2026
+- Fixed launch splash: logo is positioned at the exact viewport center, independent of caption layout.
+- Added a manual in-app update check control.
+- Added service-worker versioned cache refresh, network update checks on launch/return, and safe reload when a new controller takes over.
+- Added `update.json` and GitHub Pages publishing notes so hosted PWA users receive future deployments without downloading ZIP files.
+
+# AURALYPT — Release history
+
+- Fixes Edge Function authentication for Supabase projects using asymmetric ECC/RSA JWT signing keys.
+- Edge Function verifies the caller's user access token against the Supabase Auth `/auth/v1/user` endpoint before using the server-only YouTube API key.
+- The function no longer relies on the legacy HS256-only JWT gateway toggle.
+- Playlist import remains per-user; browser never receives `YOUTUBE_API_KEY`.
+
+
+## 0.2.8 — Session privacy, launch screen, seek bar
+- Changed Supabase auth persistence to the current browser/PWA session only; legacy persistent Supabase auth token is cleared on first run after update.
+- Added full-screen branded AURALYPT launch screen. The workspace stays covered until the logo is clicked.
+- Added mouse/touch drag seeking and keyboard controls to the playback progress bar.
+- Bumped service-worker cache and PWA start URL for the updated build.

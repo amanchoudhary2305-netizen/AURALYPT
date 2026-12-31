@@ -1,0 +1,4 @@
+project_id = "vxtlpaiocyphmfwqzwuu"
+
+[functions.import-youtube-playlist]
+verify_jwt = false

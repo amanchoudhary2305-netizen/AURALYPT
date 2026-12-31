@@ -1,0 +1,12 @@
+{
+  "name": "AURALYPT",
+  "version": "0.2.9",
+  "released_at": "2026-12-31T15:00:00+05:30",
+  "release_notes": [
+    "Launch logo is locked to the exact center of the screen.",
+    "Added an in-app Check for updates control.",
+    "Installed PWA checks for new deployments and refreshes to the latest version.",
+    "Future hosted releases no longer require users to download ZIP files."
+  ],
+  "delivery": "service-worker-pwa"
+}
