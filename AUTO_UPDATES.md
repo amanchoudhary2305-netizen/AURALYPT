@@ -1,4 +1,4 @@
-# AURALYPT automatic updates (v0.2.9)
+# AURALYPT automatic updates (v0.3.0)
 
 ## How users receive updates
 
@@ -21,3 +21,7 @@ For every future app update, update the version suffixes in `index.html`, `servi
 ## Important limitation
 
 A browser opened from `file://` cannot register a service worker. A local copy served by `run-local.bat` can test the updater, but it only sees files in that same local folder. To deliver updates to other users without ZIP downloads, use the stable hosted HTTPS PWA URL above. The ZIP is only a convenient initial developer/test package, not the long-term update channel.
+
+
+## v0.3.0 Spotify playlist shortcuts
+Spotify playlist shortcuts are saved in each signed-in user's private library and open externally on Spotify. This feature does not use Spotify API credentials and does not route Spotify audio through AURALYPT's YouTube player or queue.
