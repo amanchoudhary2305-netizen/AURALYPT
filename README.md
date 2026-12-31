@@ -1,10 +1,10 @@
-# AURALYPT v0.2.9
+# AURALYPT v0.3.0
 
 Installable music workspace with Google sign-in, per-user Supabase cloud library, YouTube embedded playback, and server-side YouTube playlist import.
 
 ## Run locally
 1. Stop any old local server with Ctrl+C.
-2. Extract the folder `AURALYPT_v0.2.8`.
+2. Extract the folder `AURALYPT_v0.3.0`.
 3. Double-click `run-local.bat` (Python 3 required).
 4. Open `http://localhost:4173/?auralypt=029`.
 5. Hard-refresh with Ctrl+Shift+R if an old page remains cached.
@@ -31,3 +31,11 @@ Private YouTube playlists need separate YouTube OAuth authorization. Imported co
 - The installed PWA automatically receives future hosted deployments; users do not need another ZIP.
 - See [AUTO_UPDATES.md](AUTO_UPDATES.md) for the one-time GitHub Pages setup and future publishing workflow.
 - Do not open `index.html` directly using `file://`; use `run-local.bat` for testing or the hosted HTTPS URL for installation.
+
+
+## v0.3.0 — Spotify playlist shortcuts
+- Users can save their own Spotify playlist link and optional label to their private AURALYPT account.
+- Saved Spotify shortcuts sync in the existing per-user Supabase `playlists` field and can be removed by that user.
+- **Playback opens on Spotify itself.** Spotify tracks are not added to the AURALYPT YouTube player or queue; this avoids combining Spotify streams with another streaming service.
+- No Spotify Client ID, Client Secret, API key, or separate Spotify OAuth setup is needed for this shortcut feature.
+- Users paste a playlist URL from Spotify → Share → Copy link. The feature accepts standard `open.spotify.com/playlist/...` links.
