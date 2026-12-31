@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://www.youtube.com" />
   <link rel="preconnect" href="https://www.google.com" />
-  <link rel="stylesheet" href="styles.css?v=029" />
+  <link rel="stylesheet" href="styles.css?v=030" />
 </head>
 <body class="launch-locked">
   <section class="launch-screen" id="launchScreen" aria-label="AURALYPT launch screen">
@@ -54,7 +54,7 @@
           <p>Add YouTube tracks and build your own set.</p>
           <button class="btn btn-small btn-outline" id="sidebarAdd">＋ Add tracks</button>
         </div>
-        <div class="sidebar-footer"><span class="status-dot"></span> AURALYPT APP <span class="version">v0.2.9</span><button class="update-check-button" id="checkUpdates" type="button" title="Check for app updates" aria-label="Check for app updates">↻</button></div>
+        <div class="sidebar-footer"><span class="status-dot"></span> AURALYPT APP <span class="version">v0.3.0</span><button class="update-check-button" id="checkUpdates" type="button" title="Check for app updates" aria-label="Check for app updates">↻</button></div>
       </div>
     </aside>
 
@@ -150,7 +150,7 @@
         <div class="page-intro">
           <div class="eyebrow muted">YOUR MUSIC, YOUR ACCOUNT</div>
           <h1>Import your <em>playlist.</em></h1>
-          <p>Paste a public or unlisted YouTube playlist link. AURALYPT imports it into your private account library.</p>
+          <p>Import a YouTube playlist into your library or save your own Spotify playlist link. Your playlist collection stays private to your AURALYPT account.</p>
         </div>
         <section class="playlist-import-page" aria-labelledby="playlistImportHeading">
           <div class="playlist-import-heading">
@@ -167,8 +167,24 @@
           </form>
           <div class="import-page-footnote">Public and unlisted playlists can be imported by link. Private playlists need a separate YouTube account authorization, which can be added later. Your API key is stored on the AURALYPT server and is never requested from users.</div>
         </section>
+        <section class="spotify-shortcut-page" aria-labelledby="spotifyShortcutHeading">
+          <div class="playlist-import-heading">
+            <div class="spotify-shortcut-mark" aria-hidden="true">S</div>
+            <div><h2 id="spotifyShortcutHeading">Save a Spotify playlist</h2><p>Keep your Spotify playlist link in your private AURALYPT account for one-click access.</p></div>
+          </div>
+          <form id="spotifySaveForm" novalidate>
+            <label class="field-label" for="spotifyPlaylistName">PLAYLIST NAME <small>(OPTIONAL)</small></label>
+            <input class="form-input" id="spotifyPlaylistName" type="text" maxlength="80" placeholder="e.g. My party mix" />
+            <label class="field-label" for="spotifyPlaylistUrl">YOUR SPOTIFY PLAYLIST LINK <span>*</span></label>
+            <input class="form-input" id="spotifyPlaylistUrl" type="url" placeholder="https://open.spotify.com/playlist/..." autocomplete="url" required />
+            <div class="form-error" id="spotifySaveError" role="alert"></div>
+            <div class="import-progress" id="spotifySaveProgress" aria-live="polite"></div>
+            <button class="btn btn-primary import-submit" id="spotifySaveButton" type="submit">Save Spotify shortcut <span>↗</span></button>
+          </form>
+          <div class="spotify-shortcut-note">Spotify playback opens separately on Spotify. It is not added to the AURALYPT YouTube player or queue. No Spotify API key is needed.</div>
+        </section>
         <section class="my-playlists-section" aria-labelledby="myPlaylistsHeading">
-          <div class="section-heading"><div><div class="eyebrow muted">ONLY VISIBLE TO YOUR ACCOUNT</div><h2 id="myPlaylistsHeading">My imported <em>playlists.</em></h2></div><span class="track-total" id="userPlaylistCount">0 PLAYLISTS</span></div>
+          <div class="section-heading"><div><div class="eyebrow muted">ONLY VISIBLE TO YOUR ACCOUNT</div><h2 id="myPlaylistsHeading">My <em>playlists.</em></h2></div><span class="track-total" id="userPlaylistCount">0 PLAYLISTS</span></div>
           <div class="my-playlists-grid" id="myImportedPlaylists"><div class="my-playlists-empty">Your imported playlists will appear here.</div></div>
         </section>
       </section>
@@ -258,7 +274,7 @@
   </div>
 \n  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=029"></script>
-  <script src="app.js?v=029"></script>
+  <script src="supabase-config.js?v=030"></script>
+  <script src="app.js?v=030"></script>
 </body>
 </html>
