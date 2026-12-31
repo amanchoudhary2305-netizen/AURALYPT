@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 — 2026-12-31
+- Added private, per-account Spotify playlist shortcuts.
+- Added optional custom playlist labels, validation for Spotify playlist links, one-click external open, and remove controls.
+- Spotify playback remains on Spotify and is not mixed into AURALYPT's YouTube player/queue.
+- No Spotify API credentials are required for this shortcut feature.
+- Updated the PWA cache/version to v0.3.0 for automatic hosted updates.
+
 ## v0.2.9 — 31 December 2026
 - Fixed launch splash: logo is positioned at the exact viewport center, independent of caption layout.
 - Added a manual in-app update check control.
