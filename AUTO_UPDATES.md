@@ -29,3 +29,7 @@ Spotify playlist shortcuts are saved in each signed-in user's private library an
 
 ## v0.3.2
 Spotify shortcut validation now accepts both Spotify playlist and album URLs. Saved album shortcuts open on Spotify directly.
+
+
+## v0.3.3
+Visual refinement release. Refresh the hosted app or use Check for Updates. No database migration or new API credential is required.
