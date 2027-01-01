@@ -1,4 +1,4 @@
-# AURALYPT v0.3.2
+# AURALYPT v0.3.3
 
 Installable music workspace with Google sign-in, per-user Supabase cloud library, YouTube embedded playback, and server-side YouTube playlist import.
 
@@ -50,3 +50,9 @@ Private YouTube playlists need separate YouTube OAuth authorization. Imported co
 - Spotify shortcuts now accept both `/playlist/{id}` and `/album/{id}` links.
 - Each saved item is shown as a playlist or album and opens at its canonical Spotify URL.
 - Spotify playback remains external to AURALYPT's YouTube player and queue.
+
+
+## v0.3.3 — visual refinement
+- Refined the visual system with a restrained green accent, more consistent spacing, clearer typography and calmer panel treatment.
+- Removed the external display-font dependency; the app now uses native system font stacks for a faster and more consistent interface.
+- Reduced decorative animation and glow while preserving the existing brand and app behaviour.
