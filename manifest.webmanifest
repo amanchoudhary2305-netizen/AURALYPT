@@ -2,10 +2,10 @@
   "name": "AURALYPT — Your music. Your vibe.",
   "short_name": "AURALYPT",
   "description": "A futuristic personal music library and party set builder.",
-  "start_url": "./?auralypt=032",
+  "start_url": "./?auralypt=033",
   "display": "standalone",
-  "background_color": "#050706",
-  "theme_color": "#050706",
+  "background_color": "#0b100d",
+  "theme_color": "#0b100d",
   "icons": [
     {
       "src": "assets/icon-192.png",
