@@ -1,10 +1,10 @@
-const CACHE_NAME = 'auralypt-shell-v0.3.1';
+const CACHE_NAME = 'auralypt-shell-v0.3.2';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=031',
-  './supabase-config.js?v=031',
-  './app.js?v=031',
+  './styles.css?v=032',
+  './supabase-config.js?v=032',
+  './app.js?v=032',
   './manifest.webmanifest',
   './update.json',
   './assets/auralypt-logo.png',
