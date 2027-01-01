@@ -735,7 +735,7 @@
   $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
   ['accountModal','contactModal'].forEach(id=>$('#'+id).addEventListener('click',event=>{if(event.target.id===id)closeModal(id);}));
   // PWA updater: once hosted on HTTPS, users receive future deployments without ZIP downloads.
-  const APP_VERSION = '0.3.2';
+  const APP_VERSION = '0.3.3';
   const checkUpdatesButton = $('#checkUpdates');
   function compareVersionStrings(a, b) {
     const left=String(a||'0').split('.').map(Number), right=String(b||'0').split('.').map(Number);
