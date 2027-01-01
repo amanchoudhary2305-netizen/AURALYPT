@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.3.1 — 2027-01-01
+- Fixed OAuth redirect target to preserve the GitHub Pages project base path.
+
 ## v0.3.0 — 2026-12-31
 - Added private, per-account Spotify playlist shortcuts.
 - Added optional custom playlist labels, validation for Spotify playlist links, one-click external open, and remove controls.
