@@ -161,10 +161,13 @@
       return;
     }
     container.innerHTML = state.playlists.map(playlist => {
-      if (playlist.source === 'spotify' || playlist.spotifyPlaylistId) {
-        const spotifyId = /^[A-Za-z0-9]{22}$/.test(String(playlist.spotifyPlaylistId || '')) ? String(playlist.spotifyPlaylistId) : '';
-        const spotifyUrl = spotifyId ? `https://open.spotify.com/playlist/${spotifyId}` : '';
-        return `<article class="imported-playlist-card"><div class="imported-playlist-art spotify-playlist-art">S</div><div class="imported-playlist-copy"><strong>${escapeHtml(playlist.title || 'Spotify playlist')}</strong><small>Spotify · Opens in Spotify</small></div>${spotifyUrl ? `<a class="btn btn-outline btn-small" href="${spotifyUrl}" target="_blank" rel="noopener noreferrer">Open Spotify ↗</a>` : ''}<button class="playlist-remove-button" type="button" data-action="remove-spotify-playlist" data-id="${escapeHtml(playlist.id)}" aria-label="Remove Spotify playlist shortcut">×</button></article>`;
+      if (playlist.source === 'spotify' || playlist.spotifyPlaylistId || playlist.spotifyAlbumId) {
+        const resourceType = playlist.spotifyResourceType || (playlist.spotifyAlbumId ? 'album' : 'playlist');
+        const resourceId = playlist.spotifyResourceId || playlist.spotifyPlaylistId || playlist.spotifyAlbumId || '';
+        const spotifyId = /^[A-Za-z0-9]{22}$/.test(String(resourceId)) ? String(resourceId) : '';
+        const spotifyUrl = spotifyId && ['playlist', 'album'].includes(resourceType) ? `https://open.spotify.com/${resourceType}/${spotifyId}` : '';
+        const itemLabel = resourceType === 'album' ? 'Spotify album' : 'Spotify playlist';
+        return `<article class="imported-playlist-card"><div class="imported-playlist-art spotify-playlist-art">S</div><div class="imported-playlist-copy"><strong>${escapeHtml(playlist.title || itemLabel)}</strong><small>${escapeHtml(itemLabel)} · Opens in Spotify</small></div>${spotifyUrl ? `<a class="btn btn-outline btn-small" href="${spotifyUrl}" target="_blank" rel="noopener noreferrer">Open Spotify ↗</a>` : ''}<button class="playlist-remove-button" type="button" data-action="remove-spotify-playlist" data-id="${escapeHtml(playlist.id)}" aria-label="Remove Spotify shortcut">×</button></article>`;
       }
       const count = Array.isArray(playlist.trackIds) ? playlist.trackIds.length : 0;
       const subtitle = `${count} track${count === 1 ? '' : 's'} · YouTube`;
@@ -557,40 +560,50 @@
       return;
     }
 
-    let spotifyPlaylistId = '';
+    let spotifyResourceId = '';
+    let spotifyResourceType = '';
     try {
       const parsed = new URL(url);
       if (!['http:', 'https:'].includes(parsed.protocol) || !['open.spotify.com', 'www.open.spotify.com'].includes(parsed.hostname.toLowerCase())) {
-        throw new Error('Paste a Spotify playlist link copied from Spotify → Share → Copy link.');
+        throw new Error('Paste a Spotify playlist or album link copied from Spotify → Share → Copy link.');
       }
       const segments = parsed.pathname.split('/').filter(Boolean);
       if (segments[0] && /^intl-[a-z]{2}(?:-[a-z]{2})?$/i.test(segments[0])) segments.shift();
-      spotifyPlaylistId = segments[0] === 'playlist' ? (segments[1] || '') : '';
-      if (!/^[A-Za-z0-9]{22}$/.test(spotifyPlaylistId)) {
-        throw new Error('This link does not look like a Spotify playlist. Copy the playlist link using Share → Copy link.');
+      spotifyResourceType = ['playlist', 'album'].includes(segments[0]) ? segments[0] : '';
+      spotifyResourceId = segments[1] || '';
+      if (!spotifyResourceType || !/^[A-Za-z0-9]{22}$/.test(spotifyResourceId)) {
+        throw new Error('This link is not a supported Spotify playlist or album. Copy its link using Spotify → Share → Copy link.');
       }
     } catch (error) {
-      errorEl.textContent = error.message || 'Enter a valid Spotify playlist link.';
+      errorEl.textContent = error.message || 'Enter a valid Spotify playlist or album link.';
       return;
     }
 
+    const resourceLabel = spotifyResourceType === 'album' ? 'Spotify album' : 'Spotify playlist';
+    const spotifyUrl = `https://open.spotify.com/${spotifyResourceType}/${spotifyResourceId}`;
     const playlistRecord = {
-      id: `spotify_${spotifyPlaylistId}`,
+      id: `spotify_${spotifyResourceType}_${spotifyResourceId}`,
       source: 'spotify',
-      spotifyPlaylistId,
-      title: label || 'Spotify playlist',
-      sourceUrl: `https://open.spotify.com/playlist/${spotifyPlaylistId}`,
+      spotifyResourceType,
+      spotifyResourceId,
+      ...(spotifyResourceType === 'playlist' ? { spotifyPlaylistId: spotifyResourceId } : { spotifyAlbumId: spotifyResourceId }),
+      title: label || resourceLabel,
+      sourceUrl: spotifyUrl,
       importedAt: new Date().toISOString()
     };
-    const existingIndex = state.playlists.findIndex(item => item.source === 'spotify' && item.spotifyPlaylistId === spotifyPlaylistId);
+    const existingIndex = state.playlists.findIndex(item =>
+      item.source === 'spotify' &&
+      (item.spotifyResourceType || (item.spotifyAlbumId ? 'album' : 'playlist')) === spotifyResourceType &&
+      (item.spotifyResourceId || item.spotifyPlaylistId || item.spotifyAlbumId) === spotifyResourceId
+    );
     if (existingIndex >= 0) state.playlists[existingIndex] = playlistRecord;
     else state.playlists.unshift(playlistRecord);
 
     save();
     renderImportedPlaylists();
     $('#spotifySaveForm').reset();
-    progressEl.textContent = 'Saved to your private AURALYPT account. Use Open Spotify to listen on Spotify.';
-    showToast('Spotify playlist shortcut saved to your account.');
+    progressEl.textContent = 'Saved to your private AURALYPT account. Open it on Spotify to listen.';
+    showToast('Spotify shortcut saved to your account.');
   });
 
   // Playlist imports use a server-side Edge Function. Users never enter or see the shared API key.
@@ -722,7 +735,7 @@
   $$('[data-close]').forEach(button=>button.addEventListener('click',()=>closeModal(button.dataset.close)));
   ['accountModal','contactModal'].forEach(id=>$('#'+id).addEventListener('click',event=>{if(event.target.id===id)closeModal(id);}));
   // PWA updater: once hosted on HTTPS, users receive future deployments without ZIP downloads.
-  const APP_VERSION = '0.3.1';
+  const APP_VERSION = '0.3.2';
   const checkUpdatesButton = $('#checkUpdates');
   function compareVersionStrings(a, b) {
     const left=String(a||'0').split('.').map(Number), right=String(b||'0').split('.').map(Number);
