@@ -1,4 +1,4 @@
-# AURALYPT v0.3.1
+# AURALYPT v0.3.2
 
 Installable music workspace with Google sign-in, per-user Supabase cloud library, YouTube embedded playback, and server-side YouTube playlist import.
 
@@ -44,3 +44,9 @@ Private YouTube playlists need separate YouTube OAuth authorization. Imported co
 ## v0.3.1 — OAuth redirect fix
 - OAuth redirect target now preserves the current app base path, including the GitHub Pages `/AURALYPT/` project path.
 - Configure Supabase Auth Site URL and Redirect URLs with the production GitHub Pages URL before testing hosted sign-in.
+
+
+## v0.3.2 — Spotify playlist and album links
+- Spotify shortcuts now accept both `/playlist/{id}` and `/album/{id}` links.
+- Each saved item is shown as a playlist or album and opens at its canonical Spotify URL.
+- Spotify playback remains external to AURALYPT's YouTube player and queue.
