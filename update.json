@@ -1,8 +1,9 @@
 {
   "name": "AURALYPT",
-  "version": "0.3.2",
-  "released_at": "2027-01-01T15:00:00+05:30",
+  "version": "0.3.3",
+  "released_at": "2027-01-01T17:00:00+05:30",
   "release_notes": [
+    "Refined the visual system with cleaner typography, calmer surfaces and less decorative glow.",
     "Spotify shortcut form now accepts both playlist and album links.",
     "Fixed OAuth callback URL so GitHub Pages project path is retained.",
     "Added private per-account Spotify playlist shortcuts.",
