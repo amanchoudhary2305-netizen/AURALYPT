@@ -1,8 +1,9 @@
 {
   "name": "AURALYPT",
-  "version": "0.3.0",
-  "released_at": "2026-12-31T00:00:00+05:30",
+  "version": "0.3.1",
+  "released_at": "2027-01-01T12:00:00+05:30",
   "release_notes": [
+    "Fixed OAuth callback URL so GitHub Pages project path is retained.",
     "Added private per-account Spotify playlist shortcuts.",
     "Users can save their own Spotify playlist links and open them directly on Spotify.",
     "Spotify playback stays on Spotify and is not mixed into the AURALYPT YouTube player or queue.",
