@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.3 — 2027-01-01
+- Refined typography, layout rhythm, contrast and surface hierarchy across the app.
+- Reduced decorative glow, gradients and motion for a more intentional product interface.
+- Removed remote Google Fonts dependency in favour of native system fonts.
+
+# Changelog
+
 ## v0.3.2 — 2027-01-01
 - Added support for saving Spotify album links as well as playlists.
 - The private shortcut list labels and opens albums and playlists separately.
