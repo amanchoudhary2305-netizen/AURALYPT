@@ -25,3 +25,7 @@ A browser opened from `file://` cannot register a service worker. A local copy s
 
 ## v0.3.0 Spotify playlist shortcuts
 Spotify playlist shortcuts are saved in each signed-in user's private library and open externally on Spotify. This feature does not use Spotify API credentials and does not route Spotify audio through AURALYPT's YouTube player or queue.
+
+
+## v0.3.2
+Spotify shortcut validation now accepts both Spotify playlist and album URLs. Saved album shortcuts open on Spotify directly.
