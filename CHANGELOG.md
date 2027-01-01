@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.2 — 2027-01-01
+- Added support for saving Spotify album links as well as playlists.
+- The private shortcut list labels and opens albums and playlists separately.
+
+# Changelog
+
 ## v0.3.1 — 2027-01-01
 - Fixed OAuth redirect target to preserve the GitHub Pages project base path.
 
